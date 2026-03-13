@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Command Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">NEXUS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <span class="nav-icon">⬡</span><span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-view="tasks">
+        <span class="nav-icon">◻</span><span>Tasks</span>
+      </button>
+      <button class="nav-btn" data-view="weekly">
+        <span class="nav-icon">▦</span><span>Weekly Planner</span>
+      </button>
+      <button class="nav-btn" data-view="timeline">
+        <span class="nav-icon">⊟</span><span>Timeline</span>
+      </button>
+      <button class="nav-btn" data-view="goals">
+        <span class="nav-icon">◎</span><span>Goals & Targets</span>
+      </button>
+      <button class="nav-btn" data-view="habits">
+        <span class="nav-icon">⬘</span><span>Habit Tracker</span>
+      </button>
+      <button class="nav-btn" data-view="focus">
+        <span class="nav-icon">◉</span><span>Focus Timer</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle">☀ LIGHT MODE</button>
+      <div class="sidebar-clock" id="sidebarClock">00:00:00</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">☰</button>
+      <div class="topbar-title" id="topbarTitle">DASHBOARD</div>
+      <div class="topbar-actions">
+        <input class="search-input" id="globalSearch" placeholder="⌕  Search tasks…" />
+        <button class="btn-primary" id="quickAddBtn">+ NEW TASK</button>
+      </div>
+    </header>
+
+    <!-- ───────────── DASHBOARD ───────────── -->
+    <section class="view active" id="view-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card" id="stat-total">
+          <div class="stat-label">TOTAL TASKS</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-bar"><div class="stat-fill" id="sfTotal"></div></div>
+        </div>
+        <div class="stat-card accent-green" id="stat-done">
+          <div class="stat-label">COMPLETED</div>
+          <div class="stat-value" id="statDone">0</div>
+          <div class="stat-bar"><div class="stat-fill" id="sfDone" style="background:var(--green)"></div></div>
+        </div>
+        <div class="stat-card accent-red" id="stat-overdue">
+          <div class="stat-label">OVERDUE</div>
+          <div class="stat-value" id="statOverdue">0</div>
+          <div class="stat-bar"><div class="stat-fill" id="sfOverdue" style="background:var(--red)"></div></div>
+        </div>
+        <div class="stat-card accent-yellow" id="stat-today">
+          <div class="stat-label">DUE TODAY</div>
+          <div class="stat-value" id="statToday">0</div>
+          <div class="stat-bar"><div class="stat-fill" id="sfToday" style="background:var(--yellow)"></div></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-panel">
+          <div class="panel-header"><span class="panel-title">TODAY'S AGENDA</span><span class="panel-date" id="dashDate"></span></div>
+          <div class="agenda-list" id="agendaList"><div class="empty-state">No tasks for today</div></div>
+        </div>
+        <div class="dash-panel">
+          <div class="panel-header"><span class="panel-title">PROGRESS RING</span></div>
+          <div class="ring-wrap">
+            <svg class="progress-ring" viewBox="0 0 160 160">
+              <circle class="ring-bg" cx="80" cy="80" r="65"/>
+              <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="65" stroke-dasharray="408.4" stroke-dashoffset="408.4"/>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="ringPct">0%</div>
+              <div class="ring-sub">Complete</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <div class="panel-header"><span class="panel-title">PRIORITY BREAKDOWN</span></div>
+          <div class="prio-bars" id="prioBars">
+            <div class="prio-row"><span class="prio-label high">■ HIGH</span><div class="prio-bar-wrap"><div class="prio-bar-fill" id="pbHigh" style="background:var(--red)"></div></div><span class="prio-count" id="pcHigh">0</span></div>
+            <div class="prio-row"><span class="prio-label med">■ MEDIUM</span><div class="prio-bar-wrap"><div class="prio-bar-fill" id="pbMed" style="background:var(--yellow)"></div></div><span class="prio-count" id="pcMed">0</span></div>
+            <div class="prio-row"><span class="prio-label low">■ LOW</span><div class="prio-bar-wrap"><div class="prio-bar-fill" id="pbLow" style="background:var(--cyan)"></div></div><span class="prio-count" id="pcLow">0</span></div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <div class="panel-header"><span class="panel-title">UPCOMING (7 DAYS)</span></div>
+          <div class="upcoming-list" id="upcomingList"><div class="empty-state">Nothing upcoming</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── TASKS ───────────── -->
+    <section class="view" id="view-tasks">
+      <div class="filter-bar">
+        <select class="filter-select" id="filterStatus">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select class="filter-select" id="filterPriority">
+          <option value="all">All Priority</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select class="filter-select" id="filterCategory">
+          <option value="all">All Categories</option>
+        </select>
+        <select class="filter-select" id="sortBy">
+          <option value="created">Sort: Created</option>
+          <option value="dueDate">Sort: Due Date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="title">Sort: Title</option>
+        </select>
+        <div class="view-toggle">
+          <button class="vtbtn active" data-layout="list" title="List View">☰</button>
+          <button class="vtbtn" data-layout="kanban" title="Kanban View">⊞</button>
+        </div>
+      </div>
+
+      <div id="taskListWrap">
+        <div class="task-list" id="taskList"></div>
+      </div>
+
+      <div id="kanbanWrap" style="display:none">
+        <div class="kanban-board">
+          <div class="kanban-col" id="kb-pending">
+            <div class="kanban-col-header"><span class="kb-dot" style="background:var(--yellow)"></span>PENDING</div>
+            <div class="kanban-cards" id="kc-pending"></div>
+          </div>
+          <div class="kanban-col" id="kb-in-progress">
+            <div class="kanban-col-header"><span class="kb-dot" style="background:var(--cyan)"></span>IN PROGRESS</div>
+            <div class="kanban-cards" id="kc-in-progress"></div>
+          </div>
+          <div class="kanban-col" id="kb-completed">
+            <div class="kanban-col-header"><span class="kb-dot" style="background:var(--green)"></span>COMPLETED</div>
+            <div class="kanban-cards" id="kc-completed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── WEEKLY PLANNER ───────────── -->
+    <section class="view" id="view-weekly">
+      <div class="weekly-nav">
+        <button class="wk-nav-btn" id="prevWeek">◀ PREV</button>
+        <div class="wk-range" id="wkRange">Week of …</div>
+        <button class="wk-nav-btn" id="nextWeek">NEXT ▶</button>
+      </div>
+      <div class="weekly-grid" id="weeklyGrid"></div>
+    </section>
+
+    <!-- ───────────── TIMELINE ───────────── -->
+    <section class="view" id="view-timeline">
+      <div class="timeline-controls">
+        <button class="wk-nav-btn" id="tlPrevDay">◀ PREV DAY</button>
+        <div class="wk-range" id="tlDate">Today</div>
+        <button class="wk-nav-btn" id="tlNextDay">NEXT DAY ▶</button>
+        <button class="btn-primary" id="addTimeSlot" style="margin-left:auto">+ ADD SLOT</button>
+      </div>
+      <div class="timeline-wrap" id="timelineWrap"></div>
+    </section>
+
+    <!-- ───────────── GOALS ───────────── -->
+    <section class="view" id="view-goals">
+      <div class="goals-header">
+        <button class="btn-primary" id="addGoalBtn">+ NEW GOAL</button>
+      </div>
+      <div class="goals-grid" id="goalsGrid"></div>
+    </section>
+
+    <!-- ───────────── HABITS ───────────── -->
+    <section class="view" id="view-habits">
+      <div class="goals-header">
+        <button class="btn-primary" id="addHabitBtn">+ NEW HABIT</button>
+      </div>
+      <div class="habits-table-wrap">
+        <table class="habits-table" id="habitsTable">
+          <thead><tr id="habitHeaderRow"></tr></thead>
+          <tbody id="habitBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ───────────── FOCUS ───────────── -->
+    <section class="view" id="view-focus">
+      <div class="focus-container">
+        <div class="focus-panel">
+          <div class="focus-mode-tabs">
+            <button class="focus-tab active" data-mode="25">POMODORO <br><small>25 min</small></button>
+            <button class="focus-tab" data-mode="50">DEEP WORK <br><small>50 min</small></button>
+            <button class="focus-tab" data-mode="5">SHORT BREAK <br><small>5 min</small></button>
+            <button class="focus-tab" data-mode="15">LONG BREAK <br><small>15 min</small></button>
+            <button class="focus-tab" data-mode="custom">CUSTOM</button>
+          </div>
+          <div class="custom-input-wrap" id="customInputWrap" style="display:none">
+            <input type="number" class="custom-min-input" id="customMin" placeholder="Minutes" min="1" max="180" />
+          </div>
+          <div class="focus-ring-wrap">
+            <svg class="focus-ring-svg" viewBox="0 0 260 260">
+              <circle class="focus-ring-bg" cx="130" cy="130" r="115"/>
+              <circle class="focus-ring-fg" id="focusRingFg" cx="130" cy="130" r="115" stroke-dasharray="722.6" stroke-dashoffset="0"/>
+            </svg>
+            <div class="focus-time-display">
+              <div class="focus-time" id="focusTime">25:00</div>
+              <div class="focus-label" id="focusLabel">READY</div>
+            </div>
+          </div>
+          <div class="focus-controls">
+            <button class="focus-btn" id="focusStart">▶ START</button>
+            <button class="focus-btn secondary" id="focusPause" disabled>⏸ PAUSE</button>
+            <button class="focus-btn secondary" id="focusReset">↺ RESET</button>
+          </div>
+          <div class="focus-task-select">
+            <label>FOCUSING ON:</label>
+            <select id="focusTaskSelect" class="filter-select" style="width:100%">
+              <option value="">— Select a task —</option>
+            </select>
+          </div>
+          <div class="focus-sessions">
+            <span>Sessions today: <strong id="sessionsToday">0</strong></span>
+            <span>Total focus time: <strong id="totalFocusTime">0 min</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ TASK MODAL ═══════════ -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">NEW TASK</span>
+        <button class="modal-close" id="closeTaskModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group full">
+            <label>TASK TITLE *</label>
+            <input type="text" id="taskTitle" class="form-input" placeholder="What needs to be done?" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>DESCRIPTION</label>
+            <textarea id="taskDesc" class="form-input" rows="2" placeholder="Details, notes…"></textarea>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>PRIORITY</label>
+            <select id="taskPriority" class="form-input">
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>STATUS</label>
+            <select id="taskStatus" class="form-input">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CATEGORY</label>
+            <input type="text" id="taskCategory" class="form-input" placeholder="Work, Personal…" list="catList" />
+            <datalist id="catList"></datalist>
+          </div>
+          <div class="form-group">
+            <label>DUE DATE</label>
+            <input type="date" id="taskDue" class="form-input" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>DUE TIME</label>
+            <input type="time" id="taskTime" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>ESTIMATED (min)</label>
+            <input type="number" id="taskEstimate" class="form-input" placeholder="30" min="5" max="480" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>TAGS (comma separated)</label>
+            <input type="text" id="taskTags" class="form-input" placeholder="design, urgent, client" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full">
+            <label>SUBTASKS</label>
+            <div class="subtask-list" id="subtaskList"></div>
+            <div class="subtask-add">
+              <input type="text" id="subtaskInput" class="form-input" placeholder="Add subtask…" />
+              <button class="btn-icon" id="addSubtask">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelTaskModal">CANCEL</button>
+        <button class="btn-primary" id="saveTask">SAVE TASK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ GOAL MODAL ═══════════ -->
+  <div class="modal-overlay" id="goalModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">DEFINE GOAL</span>
+        <button class="modal-close" id="closeGoalModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group full">
+          <label>GOAL TITLE</label>
+          <input type="text" id="goalTitle" class="form-input" placeholder="What do you want to achieve?" />
+        </div>
+        <div class="form-group full">
+          <label>DESCRIPTION</label>
+          <textarea id="goalDesc" class="form-input" rows="2" placeholder="Why this matters…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>TARGET DATE</label>
+            <input type="date" id="goalDate" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>CATEGORY</label>
+            <input type="text" id="goalCat" class="form-input" placeholder="Career, Health…" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>PROGRESS (0-100)</label>
+          <input type="range" id="goalProgress" min="0" max="100" value="0" class="form-range" />
+          <span id="goalProgressVal">0%</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelGoalModal">CANCEL</button>
+        <button class="btn-primary" id="saveGoal">SAVE GOAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ HABIT MODAL ═══════════ -->
+  <div class="modal-overlay" id="habitModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">NEW HABIT</span>
+        <button class="modal-close" id="closeHabitModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group full">
+          <label>HABIT NAME</label>
+          <input type="text" id="habitName" class="form-input" placeholder="Meditate, Exercise…" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ICON (emoji)</label>
+            <input type="text" id="habitIcon" class="form-input" placeholder="🧘" maxlength="2" />
+          </div>
+          <div class="form-group">
+            <label>COLOR</label>
+            <input type="color" id="habitColor" class="form-input" value="#00f5d4" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelHabitModal">CANCEL</button>
+        <button class="btn-primary" id="saveHabit">SAVE HABIT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TIME SLOT MODAL ═══════════ -->
+  <div class="modal-overlay" id="slotModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">ADD TIME BLOCK</span>
+        <button class="modal-close" id="closeSlotModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>START TIME</label>
+            <input type="time" id="slotStart" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>END TIME</label>
+            <input type="time" id="slotEnd" class="form-input" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>LABEL</label>
+          <input type="text" id="slotLabel" class="form-input" placeholder="Deep work, Meeting…" />
+        </div>
+        <div class="form-group full">
+          <label>COLOR</label>
+          <input type="color" id="slotColor" class="form-input" value="#00f5d4" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelSlotModal">CANCEL</button>
+        <button class="btn-primary" id="saveSlot">SAVE BLOCK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
